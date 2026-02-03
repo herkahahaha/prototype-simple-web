@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stay updated with the latest news, updates, and announcements from ProtoType Factory.">
+  <title>News & Updates - ProtoType Factory</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+  
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">ProtoType Factory</a>
+      
+      <ul class="navbar-menu">
+        <li><a href="index.html" class="navbar-link">Home</a></li>
+        <li><a href="about.html" class="navbar-link">About Us</a></li>
+        <li><a href="gallery.html" class="navbar-link">Gallery</a></li>
+        <li><a href="news.html" class="navbar-link active">News</a></li>
+        <li><a href="contact.html" class="navbar-link">Contact</a></li>
+      </ul>
+      
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+  
+  <!-- Scroll Progress Indicator -->
+  <div style="position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #2563eb, #10b981); z-index: 9999; transition: width 0.1s;" class="scroll-progress"></div>
+  
+  <!-- Hero Section -->
+  <section class="hero" style="min-height: 50vh;">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">News & Updates</h1>
+        <p class="hero-subtitle">Stay informed about our latest innovations, achievements, and industry insights.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- News Grid Section -->
+  <section class="section">
+    <div class="container">
+      
+      <div class="grid grid-3">
+        <!-- News Article 1 -->
+        <div class="card">
+          <img src="images/news-1.jpg" alt="Eco-Friendly Product Line" class="card-image">
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <span style="background: var(--gradient-primary); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600;">Product Launch</span>
+            <span style="color: var(--color-gray); font-size: 0.875rem;">January 15, 2026</span>
+          </div>
+          <h3 class="card-title">New Eco-Friendly Product Line</h3>
+          <p class="card-text">We're thrilled to announce the launch of our new 100% recyclable packaging line, featuring innovative materials that reduce environmental impact without compromising quality.</p>
+          <div style="color: var(--color-gray); font-size: 0.875rem; margin-top: 1rem;">
+            <span>📖 5 min read</span>
+          </div>
+        </div>
+        
+        <!-- News Article 2 -->
+        <div class="card">
+          <img src="images/news-2.jpg" alt="Factory Expansion" class="card-image">
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <span style="background: var(--gradient-secondary); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600;">Company News</span>
+            <span style="color: var(--color-gray); font-size: 0.875rem;">January 10, 2026</span>
+          </div>
+          <h3 class="card-title">Factory Expansion Completed</h3>
+          <p class="card-text">Our state-of-the-art production facility is now fully operational, doubling our manufacturing capacity and enabling us to serve more clients globally with faster turnaround times.</p>
+          <div style="color: var(--color-gray); font-size: 0.875rem; margin-top: 1rem;">
+            <span>📖 4 min read</span>
+          </div>
+        </div>
+        
+        <!-- News Article 3 -->
+        <div class="card">
+          <img src="images/news-3.jpg" alt="Industry Award" class="card-image">
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <span style="background: var(--gradient-accent); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600;">Achievement</span>
+            <span style="color: var(--color-gray); font-size: 0.875rem;">January 5, 2026</span>
+          </div>
+          <h3 class="card-title">Industry Excellence Award 2026</h3>
+          <p class="card-text">ProtoType Factory has been honored with the prestigious Industry Excellence Award for our outstanding contributions to sustainable packaging innovation and manufacturing excellence.</p>
+          <div style="color: var(--color-gray); font-size: 0.875rem; margin-top: 1rem;">
+            <span>📖 3 min read</span>
+          </div>
+        </div>
+        
+        <!-- News Article 4 -->
+        <div class="card">
+          <img src="images/news-4.jpg" alt="Partnership Announcement" class="card-image">
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <span style="background: var(--gradient-primary); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600;">Partnership</span>
+            <span style="color: var(--color-gray); font-size: 0.875rem;">December 28, 2025</span>
+          </div>
+          <h3 class="card-title">Strategic Partnership with Global Retailer</h3>
+          <p class="card-text">We've partnered with a leading global retailer to supply custom sustainable packaging solutions, marking a significant milestone in our international expansion strategy.</p>
+          <div style="color: var(--color-gray); font-size: 0.875rem; margin-top: 1rem;">
+            <span>📖 6 min read</span>
+          </div>
+        </div>
+        
+        <!-- News Article 5 -->
+        <div class="card">
+          <img src="images/news-5.jpg" alt="Technology Innovation" class="card-image">
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <span style="background: var(--gradient-secondary); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600;">Innovation</span>
+            <span style="color: var(--color-gray); font-size: 0.875rem;">December 20, 2025</span>
+          </div>
+          <h3 class="card-title">AI-Powered Quality Control System</h3>
+          <p class="card-text">Introducing our new AI-powered quality control system that ensures 99.9% accuracy in detecting defects, setting new industry standards for quality assurance.</p>
+          <div style="color: var(--color-gray); font-size: 0.875rem; margin-top: 1rem;">
+            <span>📖 7 min read</span>
+          </div>
+        </div>
+        
+        <!-- News Article 6 -->
+        <div class="card">
+          <img src="images/news-6.jpg" alt="Community Initiative" class="card-image">
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <span style="background: var(--gradient-accent); color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600;">CSR</span>
+            <span style="color: var(--color-gray); font-size: 0.875rem;">December 15, 2025</span>
+          </div>
+          <h3 class="card-title">Community Recycling Program Launch</h3>
+          <p class="card-text">Our new community recycling initiative aims to collect and recycle 1 million plastic bottles in the first year, promoting environmental awareness and sustainability.</p>
+          <div style="color: var(--color-gray); font-size: 0.875rem; margin-top: 1rem;">
+            <span>📖 5 min read</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+  
+  <!-- Newsletter Section -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="card" style="max-width: 700px; margin: 0 auto; text-align: center; background: var(--gradient-primary); color: white;">
+        <h2 style="color: white; margin-bottom: 1rem;">Subscribe to Our Newsletter</h2>
+        <p style="margin-bottom: 2rem; opacity: 0.9;">Get the latest news, product updates, and industry insights delivered to your inbox.</p>
+        
+        <div x-data="{ email: '', subscribed: false }">
+          <form 
+            @submit.prevent="subscribed = true; email = ''"
+            x-show="!subscribed"
+            style="display: flex; gap: 1rem; max-width: 500px; margin: 0 auto; flex-wrap: wrap;">
+            <input 
+              type="email" 
+              x-model="email"
+              placeholder="Enter your email"
+              required
+              style="flex: 1; min-width: 250px; padding: 1rem; border-radius: 0.5rem; border: none; font-size: 1rem;">
+            <button type="submit" class="btn btn-secondary" style="white-space: nowrap;">Subscribe</button>
+          </form>
+          
+          <div x-show="subscribed" x-transition style="background: rgba(255, 255, 255, 0.2); padding: 1.5rem; border-radius: 0.75rem;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">✓</div>
+            <p style="font-weight: 600; margin: 0;">Thank you for subscribing!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>ProtoType Factory</h4>
+          <p style="color: var(--color-gray-light); line-height: 1.8;">Leading manufacturer of premium plastic packaging solutions. Quality, innovation, and sustainability in every product.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="gallery.html" class="footer-link">Gallery</a>
+            <a href="news.html" class="footer-link">News</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Products</h4>
+          <div class="footer-links">
+            <a href="gallery.html" class="footer-link">PET Bottles</a>
+            <a href="gallery.html" class="footer-link">Food Containers</a>
+            <a href="gallery.html" class="footer-link">Industrial Packaging</a>
+            <a href="gallery.html" class="footer-link">Custom Solutions</a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <div class="footer-links">
+            <p style="color: var(--color-gray-light);">📍 123 Industrial Park, Manufacturing District</p>
+            <p style="color: var(--color-gray-light);">📞 +1 (555) 123-4567</p>
+            <p style="color: var(--color-gray-light);">✉️ info@prototypefactory.com</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 ProtoType Factory. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  
+  <!-- Main JS -->
+  <script src="js/main.js"></script>
+  
+</body>
+</html>

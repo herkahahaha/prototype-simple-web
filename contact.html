@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with ProtoType Factory. Contact us for inquiries, quotes, or to discuss your packaging needs.">
+  <title>Contact Us - ProtoType Factory</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+  
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">ProtoType Factory</a>
+      
+      <ul class="navbar-menu">
+        <li><a href="index.html" class="navbar-link">Home</a></li>
+        <li><a href="about.html" class="navbar-link">About Us</a></li>
+        <li><a href="gallery.html" class="navbar-link">Gallery</a></li>
+        <li><a href="news.html" class="navbar-link">News</a></li>
+        <li><a href="contact.html" class="navbar-link active">Contact</a></li>
+      </ul>
+      
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+  
+  <!-- Scroll Progress Indicator -->
+  <div style="position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #2563eb, #10b981); z-index: 9999; transition: width 0.1s;" class="scroll-progress"></div>
+  
+  <!-- Hero Section -->
+  <section class="hero" style="min-height: 50vh;">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Get In Touch</h1>
+        <p class="hero-subtitle">Have a question or need a quote? We're here to help. Reach out to us today!</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact Section -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="gap: 4rem; align-items: start;">
+        
+        <!-- Contact Form -->
+        <div>
+          <h2 style="margin-bottom: 1.5rem;">Send Us a Message</h2>
+          
+          <div x-data="{
+            formData: {
+              name: '',
+              email: '',
+              phone: '',
+              subject: '',
+              message: ''
+            },
+            errors: {},
+            submitted: false,
+            
+            validateEmail(email) {
+              return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            },
+            
+            validateForm() {
+              this.errors = {};
+              
+              if (!this.formData.name.trim()) {
+                this.errors.name = 'Name is required';
+              }
+              
+              if (!this.formData.email.trim()) {
+                this.errors.email = 'Email is required';
+              } else if (!this.validateEmail(this.formData.email)) {
+                this.errors.email = 'Please enter a valid email';
+              }
+              
+              if (!this.formData.subject.trim()) {
+                this.errors.subject = 'Subject is required';
+              }
+              
+              if (!this.formData.message.trim()) {
+                this.errors.message = 'Message is required';
+              }
+              
+              return Object.keys(this.errors).length === 0;
+            },
+            
+            submitForm() {
+              if (this.validateForm()) {
+                this.submitted = true;
+                // Here you would typically send the form data to a server
+                console.log('Form submitted:', this.formData);
+              }
+            }
+          }">
+            
+            <form @submit.prevent="submitForm()" x-show="!submitted">
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input 
+                  type="text" 
+                  x-model="formData.name"
+                  class="form-input"
+                  placeholder="John Doe"
+                  @blur="if (formData.name && !formData.name.trim()) errors.name = 'Name is required'">
+                <p x-show="errors.name" x-text="errors.name" class="form-error"></p>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input 
+                  type="email" 
+                  x-model="formData.email"
+                  class="form-input"
+                  placeholder="john@example.com"
+                  @blur="if (formData.email && !validateEmail(formData.email)) errors.email = 'Please enter a valid email'">
+                <p x-show="errors.email" x-text="errors.email" class="form-error"></p>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input 
+                  type="tel" 
+                  x-model="formData.phone"
+                  class="form-input"
+                  placeholder="+1 (555) 123-4567">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Subject *</label>
+                <select x-model="formData.subject" class="form-select">
+                  <option value="">Select a subject</option>
+                  <option value="quote">Request a Quote</option>
+                  <option value="product">Product Inquiry</option>
+                  <option value="partnership">Partnership Opportunity</option>
+                  <option value="support">Customer Support</option>
+                  <option value="other">Other</option>
+                </select>
+                <p x-show="errors.subject" x-text="errors.subject" class="form-error"></p>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Message *</label>
+                <textarea 
+                  x-model="formData.message"
+                  class="form-textarea"
+                  placeholder="Tell us about your packaging needs..."
+                  @blur="if (formData.message && !formData.message.trim()) errors.message = 'Message is required'"></textarea>
+                <p x-show="errors.message" x-text="errors.message" class="form-error"></p>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+            
+            <!-- Success Message -->
+            <div 
+              x-show="submitted" 
+              x-transition
+              class="card" 
+              style="background: var(--gradient-secondary); color: white; text-align: center;">
+              <div style="font-size: 4rem; margin-bottom: 1rem;">✓</div>
+              <h3 style="color: white; margin-bottom: 1rem;">Message Sent Successfully!</h3>
+              <p style="opacity: 0.9; margin-bottom: 1.5rem;">Thank you for contacting us. We'll get back to you within 24 hours.</p>
+              <button @click="submitted = false; formData = {name: '', email: '', phone: '', subject: '', message: ''}" class="btn btn-outline" style="border-color: white; color: white;">Send Another Message</button>
+            </div>
+            
+          </div>
+        </div>
+        
+        <!-- Contact Information -->
+        <div>
+          <h2 style="margin-bottom: 1.5rem;">Contact Information</h2>
+          
+          <div class="card" style="margin-bottom: 2rem;">
+            <div style="display: flex; align-items: start; gap: 1.5rem; margin-bottom: 2rem;">
+              <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.5rem;">Address</h4>
+                <p style="color: var(--color-gray); line-height: 1.8;">123 Industrial Park<br>Manufacturing District<br>City, State 12345</p>
+              </div>
+            </div>
+            
+            <div style="display: flex; align-items: start; gap: 1.5rem; margin-bottom: 2rem;">
+              <div style="width: 50px; height: 50px; background: var(--gradient-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.5rem;">Phone</h4>
+                <p style="color: var(--color-gray);">+1 (555) 123-4567<br>+1 (555) 123-4568</p>
+              </div>
+            </div>
+            
+            <div style="display: flex; align-items: start; gap: 1.5rem;">
+              <div style="width: 50px; height: 50px; background: var(--gradient-accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.5rem;">Email</h4>
+                <p style="color: var(--color-gray);">info@prototypefactory.com<br>sales@prototypefactory.com</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card" style="background: var(--gradient-dark); color: white;">
+            <h4 style="color: white; margin-bottom: 1rem;">Business Hours</h4>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span>Monday - Friday</span>
+              <span style="font-weight: 600;">8:00 AM - 6:00 PM</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span>Saturday</span>
+              <span style="font-weight: 600;">9:00 AM - 2:00 PM</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>Sunday</span>
+              <span style="font-weight: 600;">Closed</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+  
+  <!-- Map Section -->
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="text-center mb-12">Visit Our Factory</h2>
+      <div style="width: 100%; height: 400px; background: var(--color-gray-light); border-radius: 1.5rem; display: flex; align-items: center; justify-content: center; color: var(--color-gray); font-size: 1.25rem;">
+        <div style="text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">📍</div>
+          <p>Map Integration Placeholder</p>
+          <p style="font-size: 1rem;">123 Industrial Park, Manufacturing District</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>ProtoType Factory</h4>
+          <p style="color: var(--color-gray-light); line-height: 1.8;">Leading manufacturer of premium plastic packaging solutions. Quality, innovation, and sustainability in every product.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="gallery.html" class="footer-link">Gallery</a>
+            <a href="news.html" class="footer-link">News</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Products</h4>
+          <div class="footer-links">
+            <a href="gallery.html" class="footer-link">PET Bottles</a>
+            <a href="gallery.html" class="footer-link">Food Containers</a>
+            <a href="gallery.html" class="footer-link">Industrial Packaging</a>
+            <a href="gallery.html" class="footer-link">Custom Solutions</a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <div class="footer-links">
+            <p style="color: var(--color-gray-light);">📍 123 Industrial Park, Manufacturing District</p>
+            <p style="color: var(--color-gray-light);">📞 +1 (555) 123-4567</p>
+            <p style="color: var(--color-gray-light);">✉️ info@prototypefactory.com</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 ProtoType Factory. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  
+  <!-- Main JS -->
+  <script src="js/main.js"></script>
+  
+</body>
+</html>
